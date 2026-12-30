@@ -1,0 +1,54 @@
+name: Add, change, or remove an activity
+description: Request a change to an extracurricular activity.
+title: "[Activity]: "
+body:
+  - type: markdown
+    attributes:
+      value: Please do not include student names, email addresses, passwords, or other private information.
+  - type: dropdown
+    id: action
+    attributes:
+      label: What would you like to do?
+      options:
+        - Add an activity
+        - Change an activity
+        - Remove an activity
+    validations:
+      required: true
+  - type: input
+    id: activity
+    attributes:
+      label: Activity name
+      description: For a change or removal, use the name currently shown on the website.
+    validations:
+      required: true
+  - type: textarea
+    id: reason
+    attributes:
+      label: Why is this change needed?
+      description: Tell us what is missing or incorrect and who is affected.
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: What should change?
+      description: For an addition, include the description, meeting days and times, and participant limit. For a change, give the old and new details. For a removal, say what should happen to existing sign-ups.
+      placeholder: "Example: Change Chess Club from Monday to Tuesday, 3:15–4:45 PM; keep the participant limit at 12."
+    validations:
+      required: true
+  - type: textarea
+    id: success
+    attributes:
+      label: How will you know the request is complete?
+      description: List what students or teachers should see or be able to do after the change.
+      placeholder: "Example: Chess Club shows Tuesday and appears when filtering for Tuesday."
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Other helpful information
+      description: Include any deadline, restrictions, related issues, or ideas for the change. Write "None" if there are none.
+    validations:
+      required: true

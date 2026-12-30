@@ -1,0 +1,37 @@
+name: Suggest a website improvement
+description: Request a new feature or a change to how the website works.
+title: "[Improvement]: "
+body:
+  - type: markdown
+    attributes:
+      value: Please do not include student names, email addresses, passwords, or other private information.
+  - type: textarea
+    id: problem
+    attributes:
+      label: What is difficult or missing?
+      description: Explain the need and who it affects, such as students or teachers.
+      placeholder: "Example: Students have trouble comparing activities that meet on the same day."
+    validations:
+      required: true
+  - type: textarea
+    id: change
+    attributes:
+      label: What would you like the website to do?
+      description: Describe the change in your own words and where it should appear.
+    validations:
+      required: true
+  - type: textarea
+    id: success
+    attributes:
+      label: How will you know the request is complete?
+      description: List the things students or teachers should be able to see or do.
+      placeholder: "Example: Students can see activities grouped by meeting day."
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Other helpful information
+      description: Include examples, ideas for how it might work, restrictions, related issues, or a deadline. Write "None" if there are none.
+    validations:
+      required: true
