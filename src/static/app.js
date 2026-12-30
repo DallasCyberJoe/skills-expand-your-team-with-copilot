@@ -34,6 +34,7 @@ document.addEventListener("DOMContentLoaded", () => {
   // Search and filter elements
   const searchInput = document.getElementById("activity-search");
   const searchButton = document.getElementById("search-button");
+  const groupBy = document.getElementById("group-by");
   const categoryFilters = document.querySelectorAll(".category-filter");
   const difficultyFilters = document.querySelectorAll(".difficulty-filter");
   const dayFilters = document.querySelectorAll(".day-filter");
@@ -500,10 +501,24 @@ document.addEventListener("DOMContentLoaded", () => {
       return;
     }
 
-    // Display filtered activities
-    Object.entries(filteredActivities).forEach(([name, details]) => {
-      renderActivityCard(name, details);
-    });
+    // Display filtered activities, optionally grouped by category
+    const entries = Object.entries(filteredActivities);
+    if (groupBy.value === "category") {
+      Object.entries(activityTypes).forEach(([type, typeInfo]) => {
+        const group = entries.filter(([name, details]) =>
+          getActivityType(name, details.description) === type
+        );
+        if (group.length === 0) return;
+
+        const heading = document.createElement("h3");
+        heading.className = "activity-group-heading";
+        heading.textContent = typeInfo.label;
+        activitiesList.appendChild(heading);
+        group.forEach(([name, details]) => renderActivityCard(name, details));
+      });
+    } else {
+      entries.forEach(([name, details]) => renderActivityCard(name, details));
+    }
   }
 
   // Function to render a single activity card
@@ -628,6 +643,8 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // Event listeners for search and filter
+  groupBy.addEventListener("change", displayFilteredActivities);
+
   searchInput.addEventListener("input", (event) => {
     searchQuery = event.target.value;
     displayFilteredActivities();
