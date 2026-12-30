@@ -161,6 +161,11 @@ section h3 {
   width: 100%;
 }
 
+.activity-group-heading {
+  grid-column: 1 / -1;
+  margin-bottom: 0;
+}
+
 .activity-card {
   padding: 12px;
   border: 1px solid var(--border);
@@ -510,6 +515,14 @@ footer {
 input {
   background-color: var(--surface);
   color: var(--text-primary);
+}
+
+#group-by {
+  padding: 6px;
+  background-color: var(--surface);
+  color: var(--text-primary);
+  border: 1px solid var(--border);
+  border-radius: 4px;
 }
 
 .search-box input:focus {
