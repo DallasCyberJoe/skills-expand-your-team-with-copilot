@@ -1,0 +1,37 @@
+name: Report a website problem
+description: Tell us about something that is not working as expected.
+title: "[Problem]: "
+body:
+  - type: markdown
+    attributes:
+      value: Please do not include student names, email addresses, passwords, or other private information in your report or screenshots.
+  - type: textarea
+    id: problem
+    attributes:
+      label: What went wrong?
+      description: Describe the problem, where it happened, and who is affected.
+      placeholder: "Example: Students cannot find Chess Club using the day filter."
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How can we see the problem?
+      description: List the steps you took, including the page and any choices you made.
+      placeholder: "Example: Open the activities page, then choose Tuesday under Filter by day."
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What should happen instead?
+      description: Describe the result you expect so we can check when the problem is fixed.
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Other helpful information
+      description: Include the device or browser, any error message, a screenshot without private information, related issues, or ideas for a fix. Write "None" if there is nothing else to add.
+    validations:
+      required: true
